@@ -1,0 +1,27 @@
+[package]
+name = "interconnect-ptt"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Push-to-talk control protocol and media packets for linking talkgroups between sites"
+license = "Apache-2.0"
+authors = ["Chris Moos"]
+repository = "https://github.com/chrismoos/interconnect-ptt"
+publish = false
+
+[dependencies]
+prost = "0.14"
+tonic = { version = "0.14", features = ["tls-ring", "tls-webpki-roots"] }
+tonic-prost = "0.14"
+thiserror = "2"
+hmac = "0.12"
+sha2 = "0.10"
+
+[build-dependencies]
+tonic-prost-build = "0.14"
+
+[lints.rust]
+warnings = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }

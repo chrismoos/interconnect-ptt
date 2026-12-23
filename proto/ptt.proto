@@ -1,0 +1,77 @@
+syntax = "proto3";
+package interconnect.ptt.v1;
+
+service Ptt {
+  rpc Session(stream ControlRequest) returns (stream ControlEvent);
+  rpc ListGroups(Empty) returns (GroupList);
+}
+message Empty {}
+enum Visibility {
+  VISIBILITY_UNSPECIFIED = 0;
+  VISIBILITY_PUBLIC = 1;
+  VISIBILITY_PRIVATE = 2;
+}
+enum AudioCodec {
+  AUDIO_CODEC_UNSPECIFIED = 0;
+  AUDIO_CODEC_VSELP_8000 = 1;
+  AUDIO_CODEC_VSELP_4200 = 2;
+  AUDIO_CODEC_PCM_S16LE = 3;
+}
+enum Action {
+  ACTION_UNSPECIFIED = 0;
+  ACTION_JOIN = 1;
+  ACTION_LEAVE = 2;
+  ACTION_REQUEST_FLOOR = 3;
+  ACTION_RELEASE_FLOOR = 4;
+  ACTION_KEEPALIVE = 5;
+  ACTION_RECEIVER_READY = 6;
+  ACTION_RECEIVER_UNAVAILABLE = 7;
+}
+enum EventKind {
+  EVENT_KIND_UNSPECIFIED = 0;
+  EVENT_KIND_WELCOME = 1;
+  EVENT_KIND_JOINED = 2;
+  EVENT_KIND_LEFT = 3;
+  EVENT_KIND_FLOOR_GRANTED = 4;
+  EVENT_KIND_FLOOR_TAKEN = 5;
+  EVENT_KIND_FLOOR_RELEASED = 6;
+  EVENT_KIND_DENIED = 7;
+  EVENT_KIND_KEEPALIVE = 8;
+  EVENT_KIND_FLOOR_PREPARING = 9;
+}
+message ControlRequest {
+  string request_id = 1;
+  Action action = 2;
+  string group_id = 3;
+  string grant_id = 4;
+  uint32 talker_id = 5;
+  AudioCodec audio_codec = 6;
+  bool prepare_receiver = 7;
+}
+message ControlEvent {
+  EventKind kind = 1;
+  string request_id = 2;
+  string group_id = 3;
+  string connection_id = 4;
+  string grant_id = 5;
+  string speaker = 6;
+  uint32 talker_id = 7;
+  string detail = 8;
+  bytes media_key = 9;
+  string media_address = 10;
+  uint32 heartbeat_interval_ms = 11;
+  uint32 floor_lease_ms = 12;
+  AudioCodec audio_codec = 13;
+}
+message Group {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  Visibility visibility = 4;
+  bool announcement = 5;
+  bool can_listen = 6;
+  bool can_transmit = 7;
+  bool can_manage = 8;
+  bool joined = 9;
+}
+message GroupList { repeated Group groups = 1; }
